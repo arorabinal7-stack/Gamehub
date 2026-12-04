@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone - Gaming World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b0b16;
+    color: white;
+}
+
+header {
+    background: #151526;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #a855f7;
+}
+
+.hero {
+    min-height: 450px;
+    background: linear-gradient(90deg, #090914, #26104b);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #c084fc;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #9333ea;
+    color: white;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #7e22ce;
+}
+
+section {
+    padding: 60px 7%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #c084fc;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #19192b;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #c084fc;
+}
+
+.card p {
+    color: #ccc;
+    margin-bottom: 18px;
+}
+
+.about {
+    text-align: center;
+    background: #151526;
+    line-height: 1.8;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact input {
+    padding: 13px;
+    width: 280px;
+    max-width: 100%;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #151526;
+    color: #aaa;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 GameZone</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>WELCOME TO GAMEZONE</h1>
+    <p>Enter the world of gaming. Play, compete and win!</p>
+    <button class="btn" onclick="exploreGames()">Explore Games</button>
+</div>
+
+<section id="games">
+    <h2 class="heading">🔥 Popular Games</h2>
+
+    <div class="games">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Gaming setup">
+            <div class="card-content">
+                <h3>Battle Arena</h3>
+                <p>Experience exciting multiplayer battles.</p>
+                <button class="btn" onclick="playGame('Battle Arena')">Play Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Gaming controller">
+            <div class="card-content">
+                <h3>Speed Racing</h3>
+                <p>Drive fast and become the racing champion.</p>
+                <button class="btn" onclick="playGame('Speed Racing')">Play Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600" alt="Gaming computer">
+            <div class="card-content">
+                <h3>Adventure Quest</h3>
+                <p>Explore mysterious worlds and adventures.</p>
+                <button class="btn" onclick="playGame('Adventure Quest')">Play Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="heading">About GameZone</h2>
+    <p>
+        GameZone is a gaming platform designed for gaming lovers.
+        Discover exciting games, explore new adventures and
+        enjoy the ultimate gaming experience.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="heading">Contact Us</h2>
+
+    <form onsubmit="contactUs(event)">
+        <input type="text" placeholder="Your Name" required>
+        <br>
+        <input type="email" placeholder="Your Email" required>
+        <br>
+        <button class="btn" type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 GameZone | All Rights Reserved</p>
+</footer>
+
+<script>
+function exploreGames() {
+    document.getElementById("games").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function playGame(name) {
+    alert("Welcome to " + name + "! Game coming soon.");
+}
+
+function contactUs(event) {
+    event.preventDefault();
+    alert("Thank you for contacting GameZone!");
+}
+</script>
+
+</body>
+</html>
